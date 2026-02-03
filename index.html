@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Valentine ❤️</title>
+    <style>
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #ffeef2; font-family: sans-serif; margin: 0; overflow: hidden; }
+        .container { text-align: center; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 85%; }
+        h1 { color: #d63384; font-size: 22px; }
+        .buttons { margin-top: 20px; display: flex; justify-content: center; gap: 15px; }
+        button { padding: 12px 25px; font-size: 16px; border: none; border-radius: 10px; cursor: pointer; }
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #6c757d; color: white; position: relative; }
+        img { width: 100%; max-width: 180px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img id="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpwaGZicW56amMyeXN6eHlodW53eXN6eHlodW53eXN6eHlodW53JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/vVzH2XY3m0E9shL4Ty/giphy.gif">
+        <h1 id="text">Will you be my Valentine? ❤️</h1>
+        <div class="buttons" id="btnGroup">
+            <button id="yesBtn" onclick="yes()">Yes</button>
+            <button id="noBtn" onmouseover="move()" onclick="move()">No</button>
+        </div>
+    </div>
+    <script>
+        function move() {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            const no = document.getElementById('noBtn');
+            no.style.position = 'fixed';
+            no.style.left = x + 'px';
+            no.style.top = y + 'px';
+        }
+        function yes() {
+            document.getElementById('gif').src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmo0eXN6eHlodW53eXN6eHlodW53eXN6eHlodW53JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/c76IJLufpNUMA/giphy.gif";
+            document.getElementById('text').innerHTML = "Yayyy! I Love You! ❤️";
+            document.getElementById('btnGroup').style.display = "none";
+        }
+    </script>
+</body>
+</html>
